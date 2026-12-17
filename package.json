@@ -1,0 +1,68 @@
+{
+  "name": "readonly-file-editor-plugin",
+  "displayName": "Read-Only File Editor",
+  "version": "1.0.0",
+  "type": "plugins",
+  "category": "system",
+  "isSystem": true,
+  "publisherTier": "official_optional",
+  "removable": false,
+  "audience": "system_only",
+  "trustStatus": "verified_official",
+  "description": "System default read-only code, diff, and directory editor docked in the right chat section. Opens files clicked from the Execution Tree or Direct Chat responses.",
+  "main": "extension.js",
+  "ui": "ui.js",
+  "contributes": {
+    "tray": false,
+    "rightSection": true,
+    "launcher": {
+      "label": "Open File",
+      "icon": "file",
+      "primary": true,
+      "command": "readonly-editor.openFile",
+      "defaultArgs": {
+        "relativePath": ".",
+        "mode": "explore"
+      }
+    },
+    "views": [
+      {
+        "id": "readonly-file-editor",
+        "slot": "chat.drawer",
+        "title": "Read-Only File Editor"
+      }
+    ],
+    "commands": [
+      "readonly-editor.openFile",
+      "readonly-editor.listDir",
+      "file-viewer.openFile"
+    ],
+    "services": [
+      "readonly-editor"
+    ]
+  },
+  "schemaVersion": "1.0",
+  "permissions": [
+    "fs.read",
+    "shell",
+    "ui.drawer"
+  ],
+  "publisher": {
+    "id": "ostro-official",
+    "name": "OstroCowork Official"
+  },
+  "author": "Amar Kumar Singh <amar@ostrojs.com> (https://github.com/OstroCowork)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/OstroCowork/readonly-file-editor-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/OstroCowork/readonly-file-editor-plugin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "provider": "github",
+    "url": "https://github.com/OstroCowork/readonly-file-editor-plugin.git",
+    "directory": "",
+    "branch": "main",
+    "browseUrl": "https://github.com/OstroCowork/readonly-file-editor-plugin"
+  }
+}
