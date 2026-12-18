@@ -23,7 +23,7 @@ function stripUriAndRange(rawInput, explicitRange) {
     try { clean = decodeURIComponent(new URL(clean).pathname); } catch { clean = clean.replace(/^file:\/\/+/, '/'); }
   }
   let range = explicitRange ? String(explicitRange).trim() : '';
-  const hashMatch = clean.match(/#(L\d+(?:-L?\d+)?)$/i);
+  const hashMatch = clean.match(/#((?:Line\s+|L)?\d+(?:\s*-\s*L?\d+)?)$/i);
   if (hashMatch) {
     if (!range) range = hashMatch[1];
     clean = clean.slice(0, -hashMatch[0].length);
@@ -39,7 +39,7 @@ function stripUriAndRange(rawInput, explicitRange) {
 
 function parseLineRange(range) {
   if (!range) return null;
-  const m = String(range).match(/L?(\d+)(?:\s*-\s*L?(\d+))?/i);
+  const m = String(range).match(/(?:Line\s+|L)?(\d+)(?:\s*-\s*(?:Line\s+|L)?(\d+))?/i);
   if (!m) return null;
   const start = Number(m[1]);
   const end = m[2] ? Number(m[2]) : start;
